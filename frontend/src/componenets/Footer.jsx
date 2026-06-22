@@ -59,6 +59,14 @@ export default function Footer() {
             </li>
             <li>
               <a
+                href="/compound-interest-calculator"
+                className="hover:text-emerald-500 transition"
+              >
+                Compound Interest Calculator
+              </a>
+            </li>
+            <li>
+              <a
                 href="/#fireSection"
                 onClick={goToFireSection}
                 className="hover:text-emerald-500 transition"

@@ -51,6 +51,7 @@ export default function Navbar() {
     { name: "FD", href: "/fdcalculator" },
     { name: "RD", href: "/rdcalculator" },
     { name: "SIP", href: "/sipcalculator" },
+    { name: "Compound Interest", href: "/compound-interest-calculator" },
   ];
 
   return (
