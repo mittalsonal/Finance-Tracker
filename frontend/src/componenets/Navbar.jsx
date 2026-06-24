@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion as Motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, User } from "lucide-react";
 import ThemeToggle from "../ThemeToggle";
 import {
@@ -15,7 +15,7 @@ import { useNavigate } from "react-router-dom";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false); // new
   const [user, setUser] = useState(null);
@@ -51,6 +51,7 @@ export default function Navbar() {
     { name: "FD", href: "/fdcalculator" },
     { name: "RD", href: "/rdcalculator" },
     { name: "SIP", href: "/sipcalculator" },
+    { name: "Simple Interest", href: "/simple-interest-calculator" },
   ];
 
   return (
@@ -86,7 +87,7 @@ export default function Navbar() {
 
               <AnimatePresence>
                 {calcOpen && (
-                  <motion.div
+                  <Motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
@@ -103,7 +104,7 @@ export default function Navbar() {
                         </a>
                       ))}
                     </div>
-                  </motion.div>
+                  </Motion.div>
                 )}
               </AnimatePresence>
             </div>
@@ -165,7 +166,7 @@ export default function Navbar() {
       {/* Mobile Menu - Creative Icon Bar */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <Motion.div
             initial={{ y: 60, opacity: 0 }}
             animate={{ y: 1, opacity: 1 }}
             exit={{ y: 60, opacity: 0 }}
@@ -229,7 +230,7 @@ export default function Navbar() {
 
               <AnimatePresence>
                 {calcOpen && (
-                  <motion.div
+                  <Motion.div
                     initial={{ opacity: 0, y: -10 }} // can also start from y: -5 for smoother
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
@@ -244,15 +245,15 @@ export default function Navbar() {
                         {link.name}
                       </a>
                     ))}
-                  </motion.div>
+                  </Motion.div>
                 )}
               </AnimatePresence>
             </div>
-          </motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
-      <motion.div className="absolute bottom-0 left-0 w-full h-px overflow-hidden">
-        <motion.div
+      <Motion.div className="absolute bottom-0 left-0 w-full h-px overflow-hidden">
+        <Motion.div
           className="h-px bg-emerald-500/30 rounded-full"
           initial={{ width: 0, x: 0 }}
           animate={{
@@ -266,7 +267,7 @@ export default function Navbar() {
             ease: "easeInOut",
           }}
         />
-      </motion.div>{" "}
+      </Motion.div>{" "}
     </nav>
   );
 }

@@ -1,5 +1,5 @@
 import { FaLinkedinIn, FaGithub, FaPinterest } from "react-icons/fa";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import { Brain, MailCheckIcon } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -59,6 +59,14 @@ export default function Footer() {
             </li>
             <li>
               <a
+                href="/simple-interest-calculator"
+                className="hover:text-emerald-500 transition"
+              >
+                Simple Interest Calculator
+              </a>
+            </li>
+            <li>
+              <a
                 href="/#fireSection"
                 onClick={goToFireSection}
                 className="hover:text-emerald-500 transition"
@@ -93,7 +101,7 @@ export default function Footer() {
                 link: "https://in.pinterest.com/ankitagupta94161/",
               },
             ].map((item, idx) => (
-              <motion.a
+              <Motion.a
                 key={idx}
                 href={item.link}
                 target="_blank"
@@ -103,7 +111,7 @@ export default function Footer() {
                 transition={{ type: "spring", stiffness: 300 }}
               >
                 <item.icon className="w-5 h-5" />
-              </motion.a>
+              </Motion.a>
             ))}
           </div>
         </div>
