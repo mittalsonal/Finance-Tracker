@@ -11,6 +11,7 @@ import GoalsPage from "./componenets/GoalsPage/GoalsPage.jsx";
 import FDCalculator from "./componenets/Calculators/FDCalculator.jsx";
 import RDCalculator from "./componenets/Calculators/RDCalculator.jsx";
 import SIPCalculator from "./componenets/Calculators/SIPCalculator.jsx";
+import LumpsumCalculator from "./componenets/Calculators/LumpsumCalculator.jsx";
 import CreateAccount from "./Auth/CreateAccount.jsx";
 import Login from "./Auth/Login.jsx";
 import AssetsCard from "./componenets/Assests/AssetsCard.jsx";
@@ -40,6 +41,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(
           <Route path="/firesection" element={<FireSection />} />
 
           <Route path="/sipcalculator" element={<SIPCalculator />} />
+          <Route
+            path="/lumpsum-calculator"
+            element={<LumpsumCalculator />}
+          />
           <Route path="/forgotpassword" element={<ForgotPassword />} />
           <Route path="/resetpassword" element={<ResetPassword />} />
           <Route path="/resetsuccess" element={<ResetSuccess />} />
